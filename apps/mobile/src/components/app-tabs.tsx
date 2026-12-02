@@ -27,11 +27,6 @@ export default function AppTabs() {
         <NativeTabs.Trigger.Icon sf="bookmark" md="bookmark" />
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="friends">
-        <NativeTabs.Trigger.Label>Amis</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="person.2" md="group" />
-      </NativeTabs.Trigger>
-
       <NativeTabs.Trigger name="account">
         <NativeTabs.Trigger.Label>Compte</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="person.crop.circle" md="account_circle" />

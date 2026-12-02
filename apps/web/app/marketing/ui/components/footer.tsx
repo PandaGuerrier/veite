@@ -12,7 +12,7 @@ export default function FooterSection() {
           <LegalNotice />
           <PrivacyNotice />
         </div>
-        <p>© {new Date().getFullYear()} Moviess.</p>
+        <p>© {new Date().getFullYear()} Veite.</p>
       </Container>
     </footer>
   )

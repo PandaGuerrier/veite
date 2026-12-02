@@ -9,7 +9,7 @@ export interface RegisterPushTokenInput {
 export interface PushMessage {
   title: string
   body: string
-  // Read by the app when the notification is tapped, e.g. `{ url: 'moviess://lease/…' }`.
+  // Read by the app when the notification is tapped, e.g. `{ url: 'veite://lease/…' }`.
   data?: Record<string, string>
 }
 

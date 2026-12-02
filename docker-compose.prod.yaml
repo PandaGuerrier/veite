@@ -5,7 +5,7 @@ services:
       context: .
       dockerfile: apps/web/Dockerfile
       args:
-        VITE_API_URL: ${VITE_API_URL:-https://moviess.juleslofficial.fr}
+        VITE_API_URL: ${VITE_API_URL:-https://veite.juleslofficial.fr}
     env_file:
       - .env
     expose:
@@ -22,15 +22,15 @@ services:
     image: 'postgres:17'
     restart: always
     environment:
-      POSTGRES_DB: '${DB_DATABASE:-moviess}'
-      POSTGRES_USER: '${DB_USER:-moviess}'
+      POSTGRES_DB: '${DB_DATABASE:-veite}'
+      POSTGRES_USER: '${DB_USER:-veite}'
       POSTGRES_PASSWORD: '${DB_PASSWORD}'
     volumes:
       - 'sailpgsql:/var/lib/postgresql/data'
     networks:
       - sail
     healthcheck:
-      test: ['CMD', 'pg_isready', '-q', '-d', '${DB_DATABASE:-moviess}', '-U', '${DB_USER:-moviess}']
+      test: ['CMD', 'pg_isready', '-q', '-d', '${DB_DATABASE:-veite}', '-U', '${DB_USER:-veite}']
       retries: 3
       timeout: 5s
 

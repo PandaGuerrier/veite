@@ -37,7 +37,7 @@ export default class SubscriptionService {
   }
 
   /**
-   * An active subscription to a plan that includes the AI. A plan Moviess doesn't know
+   * An active subscription to a plan that includes the AI. A plan Veite doesn't know
    * (created by hand in Stripe) counts as including it, rather than locking out a payer.
    */
   async hasAi(user: User): Promise<boolean> {

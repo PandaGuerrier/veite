@@ -33,7 +33,7 @@ export function ProfileForm() {
   }
 
   return (
-    <Card title="Profil" description="Tes amis te trouvent avec ton pseudo.">
+    <Card title="Profil" description="Ton pseudo et ton nom sur Veite.">
       <View className="gap-4">
         <TextField
           label="Pseudo"

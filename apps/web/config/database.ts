@@ -21,8 +21,7 @@ const dbConfig = defineConfig({
           'app/users/database/migrations',
           'app/payments/database/migrations',
           'app/ai/database/migrations',
-          'app/movies/database/migrations',
-          'app/friends/database/migrations',
+          'app/articles/database/migrations',
         ],
       },
       seeders: {

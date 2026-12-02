@@ -150,7 +150,7 @@
     "email_change": {
       "subject": "Confirme ta nouvelle adresse email",
       "title": "Confirme ta nouvelle adresse",
-      "subtitle": "Ouvre ce lien depuis ton téléphone pour utiliser cette adresse sur Moviess. Il expire dans {minutes} minutes.",
+      "subtitle": "Ouvre ce lien depuis ton téléphone pour utiliser cette adresse sur Veite. Il expire dans {minutes} minutes.",
       "action_btn": "Confirmer mon email",
       "default_message": "Si tu n'as pas demandé ce changement, ignore cet email : ton adresse actuelle reste inchangée."
     }
@@ -263,7 +263,7 @@
   "dashboard": {
     "title": "Tableau de bord",
     "greeting": "Salut {name} 👋",
-    "greeting_anonymous": "Bienvenue sur Moviess 👋",
+    "greeting_anonymous": "Bienvenue sur Veite 👋",
     "description": "Voici ton espace perso.",
     "complete_profile": {
       "title": "Complète ton profil",

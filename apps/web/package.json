@@ -26,9 +26,7 @@
     "#marketing/*": "./app/marketing/*.js",
     "#ai/*": "./app/ai/*.js",
     "#payments/*": "./app/payments/*.js",
-    "#movies/*": "./app/movies/*.js",
-    "#friends/*": "./app/friends/*.js",
-    "#groups/*": "./app/groups/*.js",
+    "#articles/*": "./app/articles/*.js",
     "#providers/*": "./providers/*.js",
     "#tests/*": "./tests/*.js",
     "#generated/*": "./.adonisjs/server/*.js"
@@ -52,7 +50,6 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@types/sinon": "^22.0.0",
-    "@types/ws": "^8.18.2",
     "@vitejs/plugin-react": "^6.0.5",
     "c8": "^11.0.0",
     "eslint": "^10.8.1",
@@ -98,6 +95,7 @@
     "adonis-inertia-modal": "0.1.0-beta.8",
     "axios": "^1.19.0",
     "edge.js": "^6.5.1",
+    "fast-xml-parser": "^5.12.1",
     "i18next": "^26.3.4",
     "i18next-icu": "^2.4.3",
     "lucide-react": "^1.7.0",
@@ -111,8 +109,7 @@
     "reflect-metadata": "^0.2.2",
     "sharp": "^0.34.5",
     "stripe": "^23.0.0",
-    "usehooks-ts": "^3.1.1",
-    "ws": "^8.22.0"
+    "usehooks-ts": "^3.1.1"
   },
   "hotHook": {
     "boundaries": [

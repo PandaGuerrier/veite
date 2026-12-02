@@ -95,11 +95,19 @@ export default await Env.create(new URL('../', import.meta.url), {
   // Pace of the calls to each provider key; unset: as fast as it answers.
   AI_MAX_REQUESTS_PER_MINUTE: Env.schema.number.optional(),
 
+  // Off: the swipe deck is ranked by the plain scoring alone. The AI system stays wired
+  // (providers in /ai-providers) and takes over the ranking once this is true.
+  AI_RANKING_ENABLED: Env.schema.boolean.optional(),
+
   /*
   |----------------------------------------------------------
-  | Variables for configuring TMDB
+  | Variables for configuring the feed ingestion
   |----------------------------------------------------------
   */
-  // The "API Read Access Token" (v4) or the "API key" (v3) from themoviedb.org/settings/api.
-  TMDB_API_TOKEN: Env.schema.string(),
+  // Minutes between two fetches of the feeds from the web process; 0 turns it off.
+  INGEST_INTERVAL_MINUTES: Env.schema.number.optional(),
+  // Optional: lifts GitHub's 60 calls an hour (advisories, trending repositories).
+  GITHUB_API_TOKEN: Env.schema.string.optional(),
+  // Optional: nvd.nist.gov/developers/request-an-api-key, for a higher rate limit.
+  NVD_API_KEY: Env.schema.string.optional(),
 })

@@ -1,24 +1,23 @@
-/** Moviess privacy policy, shown in the footer dialog and at /privacy (linked from the App Store). */
+/** Veite privacy policy, shown in the footer dialog and at /privacy (linked from the App Store). */
 export default function PrivacyContent() {
   return (
     <>
       <section>
         <h3>Ton compte</h3>
         <p>
-          Pour créer un compte, Moviess enregistre ton adresse e-mail (ou l'identifiant fourni par
-          « Se connecter avec Apple »), le pseudo que tu choisis et, si tu en ajoutes une, ta photo
-          de profil. La connexion se fait par lien magique envoyé par e-mail : aucun mot de passe
-          n'est stocké.
+          Pour créer un compte, Veite enregistre ton adresse e-mail (ou l'identifiant fourni par «
+          Se connecter avec Apple »), le pseudo que tu choisis et, si tu en ajoutes une, ta photo de
+          profil. La connexion se fait par lien magique envoyé par e-mail : aucun mot de passe n'est
+          stocké.
         </p>
       </section>
 
       <section>
         <h3>Ton activité</h3>
         <p>
-          Moviess conserve les films et séries que tu swipes, ceux que tu marques comme vus, tes
-          notes et avis, tes humeurs choisies et ta liste d'amis. Ces données servent uniquement à te
-          proposer des titres et à les partager avec les amis que tu as ajoutés. Elles ne sont ni
-          vendues, ni utilisées à des fins publicitaires.
+          Veite conserve les articles que tu swipes, à gauche comme à droite, et ceux que tu gardes
+          dans ta liste. Ces données servent uniquement à te proposer les articles qui
+          t'intéressent. Elles ne sont ni vendues, ni utilisées à des fins publicitaires.
         </p>
       </section>
 
@@ -26,17 +25,17 @@ export default function PrivacyContent() {
         <h3>Notifications</h3>
         <p>
           Si tu les autorises, l'app enregistre le jeton de notification de ton appareil pour te
-          prévenir quand un ami te partage un titre. Tu peux les désactiver à tout moment dans les
-          réglages de ton téléphone.
+          prévenir des nouveautés de l'app. Tu peux les désactiver à tout moment dans les réglages
+          de ton téléphone.
         </p>
       </section>
 
       <section>
         <h3>Services tiers</h3>
         <p>
-          Les informations sur les films et séries proviennent de TMDB (The Movie Database), qui ne
-          reçoit aucune donnée te concernant. Les e-mails de connexion sont envoyés via Resend. Les
-          données sont hébergées sur un serveur situé dans l'Union européenne.
+          Les articles proviennent de sources publiques (flux RSS, NVD, GitHub, Hacker News, DEV…),
+          qui ne reçoivent aucune donnée te concernant. Les e-mails de connexion sont envoyés via
+          Resend. Les données sont hébergées sur un serveur situé dans l'Union européenne.
         </p>
       </section>
 
@@ -51,8 +50,8 @@ export default function PrivacyContent() {
       <section>
         <h3>Tes droits</h3>
         <p>
-          Tu peux supprimer ton compte et toutes tes données à tout moment depuis l'app (Mon compte →
-          Supprimer mon compte). Pour toute demande d'accès, de rectification ou de suppression,
+          Tu peux supprimer ton compte et toutes tes données à tout moment depuis l'app (Mon compte
+          → Supprimer mon compte). Pour toute demande d'accès, de rectification ou de suppression,
           écris à <a href="mailto:contact@juleslofficial.fr">contact@juleslofficial.fr</a>. Tu peux
           aussi saisir la{' '}
           <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener noreferrer">

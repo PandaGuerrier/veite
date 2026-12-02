@@ -7,7 +7,7 @@ import env from '#start/env'
  */
 export function mailContext() {
   return {
-    appName: env.get('APP_NAME') ?? 'Moviess',
+    appName: env.get('APP_NAME') ?? 'Veite',
     appUrl: env.get('APP_URL'),
   }
 }

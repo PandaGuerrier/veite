@@ -26,7 +26,7 @@ export default class AppVersionMiddleware {
     ) {
       return response.status(426).send({
         message:
-          'Une nouvelle version de Moviess est disponible : mets à jour l’app pour continuer.',
+          'Une nouvelle version de Veite est disponible : mets à jour l’app pour continuer.',
         minVersion: this.appVersion.minimum(),
       })
     }

@@ -7,7 +7,7 @@ import { client } from './client'
 import { I18nextProvider } from 'react-i18next'
 import { setupI18n } from '../config/i18n.config'
 
-const appName = import.meta.env.VITE_APP_NAME || 'Moviess'
+const appName = import.meta.env.VITE_APP_NAME || 'Veite'
 
 export default function render(page: any) {
   return createInertiaApp({

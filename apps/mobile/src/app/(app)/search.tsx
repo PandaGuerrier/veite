@@ -1,1 +1,1 @@
-export { default } from '@/features/movies/screens/search-screen';
+export { default } from '@/features/articles/screens/search-screen';

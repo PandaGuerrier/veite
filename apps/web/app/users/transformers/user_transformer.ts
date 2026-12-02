@@ -51,7 +51,6 @@ export default class UserTransformer extends BaseTransformer<User> {
       companyName: this.resource.companyName,
       avatarUrl: this.resource.avatar?.url ?? null,
       profileCompleted: !!this.resource.username,
-      tasteCompleted: !!this.resource.tasteCompletedAt,
     }
   }
 

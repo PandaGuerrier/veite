@@ -9,12 +9,12 @@ export default function LegalNotice() {
           Mentions <mark>légales</mark>
         </>
       }
-      description="Qui édite et héberge Moviess."
+      description="Qui édite et héberge Veite."
     >
       <section>
         <h3>Éditeur</h3>
         <p>
-          Moviess est édité et développé à titre personnel par{' '}
+          Veite est édité et développé à titre personnel par{' '}
           <a href="https://juleslofficial.fr" target="_blank" rel="noopener noreferrer">
             Jules Lofficial
           </a>
@@ -28,9 +28,10 @@ export default function LegalNotice() {
       </section>
 
       <section>
-        <h3>Données films et séries</h3>
+        <h3>Sources des articles</h3>
         <p>
-          Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.
+          Veite référence des articles publiés par des tiers (flux RSS, NVD, GitHub, Hacker News,
+          DEV…). Chaque article renvoie vers sa source, qui en reste l'auteur et l'éditeur.
         </p>
       </section>
 

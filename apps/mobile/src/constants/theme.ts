@@ -33,13 +33,13 @@ export const Colors = {
   },
 } as const;
 
-/** The violet light of onboarding and the deck launch. Same in both themes: always over dark. */
+/** The orange light of onboarding and the deck launch. Same in both themes: always over dark. */
 export const ACCENT = {
-  solid: '#8B5CF6',
-  glowCore: 'rgba(167,139,250,1)',
-  glowMid: 'rgba(139,92,246,0.85)',
-  glowEdge: 'rgba(109,40,217,0.4)',
-  wash: '#6D28D9',
+  solid: '#F97316',
+  glowCore: 'rgba(253,186,116,1)',
+  glowMid: 'rgba(249,115,22,0.85)',
+  glowEdge: 'rgba(194,65,12,0.4)',
+  wash: '#C2410C',
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;

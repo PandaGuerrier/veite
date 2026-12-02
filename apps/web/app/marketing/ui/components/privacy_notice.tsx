@@ -10,7 +10,7 @@ export default function PrivacyNotice() {
           Tes <mark>données</mark>
         </>
       }
-      description="Ce que Moviess collecte, pourquoi, et comment exercer tes droits."
+      description="Ce que Veite collecte, pourquoi, et comment exercer tes droits."
     >
       <PrivacyContent />
     </FooterDialog>

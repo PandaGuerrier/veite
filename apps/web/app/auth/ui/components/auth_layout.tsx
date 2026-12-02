@@ -2,7 +2,7 @@ import React from 'react'
 
 import { Toaster } from '@workspace/ui/components/sonner'
 
-import PosterWall from '#common/ui/components/poster_wall'
+import HeadlineWall from '#common/ui/components/headline_wall'
 
 export interface AuthLayoutProps extends React.PropsWithChildren {}
 
@@ -12,7 +12,7 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
       <Toaster />
 
       <div className="dark relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-black px-4 py-10 text-foreground">
-        <PosterWall />
+        <HeadlineWall />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.85)_55%,#000_100%)]" />
 
         <div className="relative z-10 flex w-full max-w-sm flex-col items-center gap-6">

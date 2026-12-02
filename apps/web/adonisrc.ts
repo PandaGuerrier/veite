@@ -102,16 +102,12 @@ export default defineConfig({
     () => import('#payments/start/events'),
     () => import('#payments/routes'),
 
-    //movies
-    () => import('#movies/routes'),
-
-    //friends
-    () => import('#friends/start/events'),
-    () => import('#friends/routes'),
-
-    //groups
-    () => import('#groups/start/events'),
-    () => import('#groups/start/socket'),
+    //articles
+    () => import('#articles/routes'),
+    {
+      file: () => import('#articles/start/scheduler'),
+      environment: ['web'],
+    },
 
     () => import('#core/routes'),
   ],

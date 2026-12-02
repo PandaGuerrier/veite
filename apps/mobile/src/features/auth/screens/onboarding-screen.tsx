@@ -10,10 +10,10 @@ import { CINEMA, CinemaBackdrop, CinemaButton, CinemaLogo } from '../components/
 import { normalizeUsername, USERNAME_PATTERN } from '../lib/username';
 
 const FEATURES = [
-  'Dis-nous ton humeur, on te trouve un film ou une série.',
-  'Swipe : à droite ça te tente, à gauche non, en haut déjà vu.',
-  'Note ce que tu as vu, on te propose la suite et des titres proches.',
-  'Ajoute tes amis par pseudo et envoie-leur tes coups de cœur.',
+  'Failles de sécurité, nouveaux frameworks, mises à jour : toute l’actu dev du jour.',
+  'Swipe : à droite tu adores, à gauche tu t’en fous.',
+  'Plus tu swipes, plus ta veille te ressemble.',
+  'Retrouve ce que tu as aimé dans ta liste, et cherche dans tous les articles.',
 ];
 
 const WHITE = CINEMA.white;
@@ -59,7 +59,7 @@ export default function OnboardingScreen() {
                   fontWeight: '800',
                   letterSpacing: -1,
                 }}>
-                Moviess
+                Veite
               </Text>
               <Text
                 style={{
@@ -68,7 +68,7 @@ export default function OnboardingScreen() {
                   lineHeight: 28,
                   fontWeight: '600',
                 }}>
-                {step === 'intro' ? 'Ton prochain film, en un swipe.' : 'Choisis ton pseudo'}
+                {step === 'intro' ? 'Ta veille tech, en un swipe.' : 'Choisis ton pseudo'}
               </Text>
             </View>
 
@@ -103,7 +103,7 @@ export default function OnboardingScreen() {
             ) : (
               <>
                 <Text style={{ color: MUTED, fontSize: 15, lineHeight: 21 }}>
-                  C&apos;est avec lui que tes amis te trouvent. 3 à 20 caractères : lettres, chiffres, point ou _.
+                  C&apos;est ton nom sur Veite. 3 à 20 caractères : lettres, chiffres, point ou _.
                 </Text>
                 <View
                   className="flex-row items-center rounded-full px-5"
