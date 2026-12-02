@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Animated, Pressable, View } from 'react-native';
@@ -44,7 +45,7 @@ export default function DiscoverScreen() {
 
   return (
     <ThemedView className="flex-1">
-      <GlowHorizon />
+      <CardAura key={top?.id} imageUrl={top?.imageUrl ?? null} />
       <Animated.View
         pointerEvents="none"
         style={{ position: 'absolute', inset: 0, backgroundColor: YES_COLOR, opacity: yesBackdrop }}
@@ -128,6 +129,39 @@ export default function DiscoverScreen() {
         </View>
       </SafeAreaView>
     </ThemedView>
+  );
+}
+
+/**
+ * The light behind the deck takes the colours of the top card's picture: the picture itself,
+ * blurred until only its tones are left. Without one, the app's orange glow.
+ */
+function CardAura({ imageUrl }: { imageUrl: string | null }) {
+  const [failed, setFailed] = useState(false);
+
+  if (!imageUrl || failed) return <GlowHorizon />;
+
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', inset: 0 }}>
+      <Image
+        source={{ uri: imageUrl }}
+        contentFit="cover"
+        blurRadius={70}
+        transition={500}
+        onError={() => setFailed(true)}
+        // Larger than the screen: the blur's soft edges stay outside it.
+        style={{ position: 'absolute', top: '-10%', left: '-10%', width: '120%', height: '120%', opacity: 0.7 }}
+      />
+      {/* Darker at the top for the title and at the bottom for the tab bar. */}
+      <View
+        style={{
+          position: 'absolute',
+          inset: 0,
+          backgroundImage:
+            'linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.35) 40%, rgba(0,0,0,0.3) 75%, rgba(0,0,0,0.6) 100%)',
+        }}
+      />
+    </View>
   );
 }
 

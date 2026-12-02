@@ -18,6 +18,8 @@ export default class extends BaseSchema {
       table.string('title', 512).notNullable()
       table.text('summary').notNullable().defaultTo('')
       table.string('image_url', 2048).nullable()
+      // Set once the article's page was asked for its picture, found or not: asked only once.
+      table.timestamp('image_checked_at').nullable()
       table.string('author', 255).nullable()
       table.string('category', 16).notNullable()
       table.specificType('topics', 'varchar(32)[]').notNullable().defaultTo('{}')

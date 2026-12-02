@@ -27,6 +27,9 @@ export default class Article extends BaseModel {
   @column()
   declare imageUrl: string | null
 
+  @column.dateTime()
+  declare imageCheckedAt: DateTime | null
+
   @column()
   declare author: string | null
 

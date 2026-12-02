@@ -21,6 +21,10 @@ export function fakeFeeds(answers: Record<string, unknown>) {
     async json<T>(url: string) {
       return answer(url) as T
     }
+
+    async page(url: string) {
+      return String(answer(url))
+    }
   }
 
   app.container.swap(FeedClient, () => new FakeFeedClient())

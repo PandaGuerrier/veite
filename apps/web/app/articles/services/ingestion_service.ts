@@ -12,7 +12,8 @@ import { isTopic, topicsOf } from '#articles/enums/topic'
 import Article from '#articles/models/article'
 import Source from '#articles/models/source'
 import FeedClient from '#articles/services/feed_client'
-import { httpUrl, truncate } from '#articles/services/text'
+import { githubCard, httpUrl, previewImage, truncate } from '#articles/services/text'
+import type { SourceDriver } from '#articles/enums/source_driver'
 import type {
   CatalogSource,
   FeedDrivers,
@@ -37,6 +38,11 @@ const SUMMARY_MAX = 600
 /** A feed's back catalogue is not news. */
 const MAX_AGE_DAYS = 30
 const MAX_TOPICS = 6
+/** Pages asked for their picture per feed and per run: a first run catches up over a few. */
+const IMAGES_PER_RUN = 25
+const IMAGE_CONCURRENCY = 5
+/** Their pages carry the same site-wide picture for every entry: a generated cover reads better. */
+const NO_PAGE_IMAGE: SourceDriver[] = ['nvd', 'github_advisories']
 
 @inject()
 export default class IngestionService {
@@ -98,7 +104,36 @@ export default class IngestionService {
     await Article.updateOrCreateMany(['sourceUuid', 'externalId'], [...rows.values()])
 
     await source.merge({ lastFetchedAt: now, lastError: null }).save()
+    await this.resolveImages(source)
     return externalIds.length - known.length
+  }
+
+  /**
+   * Feeds rarely carry a picture: the article's own page is asked for its link preview
+   * (`og:image`), once per article. A page that fails or has none leaves the generated cover.
+   */
+  async resolveImages(source: Source) {
+    if (NO_PAGE_IMAGE.includes(source.driver)) return
+
+    const queue = await Article.query()
+      .where('source_uuid', source.uuid)
+      .whereNull('image_url')
+      .whereNull('image_checked_at')
+      .orderBy('published_at', 'desc')
+      .limit(IMAGES_PER_RUN)
+
+    const worker = async () => {
+      for (let article = queue.shift(); article; article = queue.shift()) {
+        const imageUrl =
+          githubCard(article.url) ??
+          (await this.client
+            .page(article.url)
+            .then((html) => previewImage(html, article!.url))
+            .catch(() => null))
+        await article.merge({ imageUrl, imageCheckedAt: DateTime.now() }).save()
+      }
+    }
+    await Promise.all(Array.from({ length: IMAGE_CONCURRENCY }, worker))
   }
 
   private row(source: Source, item: IngestedArticle): Partial<Article> | null {
@@ -121,7 +156,8 @@ export default class IngestionService {
       url,
       title: truncate(title, TITLE_MAX),
       summary,
-      imageUrl: httpUrl(item.imageUrl),
+      // Left out when the feed has none: a re-fetch must not erase the one found on the page.
+      ...(httpUrl(item.imageUrl) ? { imageUrl: httpUrl(item.imageUrl) } : {}),
       author: item.author?.trim().slice(0, 255) || null,
       category: source.category,
       topics,

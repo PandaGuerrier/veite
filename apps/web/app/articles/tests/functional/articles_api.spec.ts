@@ -185,13 +185,14 @@ test.group('IngestionService', (group) => {
           {
             objectID: '2',
             title: 'Too old to matter',
-            url: 'https://example.com/old',
+            url: 'https://old.example.com/',
             author: 'pg',
             points: 10,
             created_at: DateTime.now().minus({ days: 90 }).toISO(),
           },
         ],
       },
+      'example.com/pg': '<html><head><meta property="og:image" content="/cover.png"></head></html>',
     })
   )
 
@@ -213,6 +214,8 @@ test.group('IngestionService', (group) => {
     assert.equal(article.category, 'discussion')
     assert.equal(article.popularity, 420)
     assert.includeMembers(article.topics, ['database', 'rust'])
+    assert.equal(article.imageUrl, 'https://example.com/cover.png')
+    assert.isNotNull(article.imageCheckedAt)
     assert.isNotNull((await Source.findOrFail(source.uuid)).lastFetchedAt)
   })
 
@@ -224,6 +227,9 @@ test.group('IngestionService', (group) => {
     const created = await service.ingest(source)
 
     assert.equal(created, 0)
+    // The picture found on the page survives the re-fetch of a feed that has none.
+    const [kept] = await Article.query().where('source_uuid', source.uuid)
+    assert.equal(kept.imageUrl, 'https://example.com/cover.png')
     const articles = await Article.query().where('source_uuid', source.uuid)
     assert.lengthOf(articles, 1)
   })

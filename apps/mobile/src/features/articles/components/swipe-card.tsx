@@ -3,10 +3,10 @@ import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState }
 import { Animated, PanResponder, Pressable, useWindowDimensions, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { ACCENT } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { haptics } from '@/lib/haptics';
 import type { DeckCard, SwipeDirection } from '../api/articles-api';
+import { ArticleCover } from './article-cover';
 import { CATEGORY_LABELS, SEVERITY_COLORS, SEVERITY_LABELS, timeAgo } from '../lib/categories';
 
 export const THRESHOLD = 110;
@@ -54,6 +54,9 @@ export const SwipeCard = forwardRef<SwipeCardHandle, SwipeCardProps>(function Sw
     [stack],
   );
   const translateY = useMemo(() => Animated.add(position.y, stackOffset), [position, stackOffset]);
+
+  // A picture that doesn't load (hotlink refused, dead link) falls back to the generated cover.
+  const [imageFailed, setImageFailed] = useState(false);
 
   // Which way the drag would send the card if released now; a tick each time it changes.
   const zone = useRef<SwipeDirection | null>(null);
@@ -186,19 +189,16 @@ export const SwipeCard = forwardRef<SwipeCardHandle, SwipeCardProps>(function Sw
           onPress?.();
         }}
         className="flex-1 overflow-hidden rounded-[32px] border border-background-selected bg-background-element">
-        {card.imageUrl ? (
-          <Image source={{ uri: card.imageUrl }} contentFit="cover" style={{ position: 'absolute', inset: 0 }} />
+        {card.imageUrl && !imageFailed ? (
+          <Image
+            source={{ uri: card.imageUrl }}
+            contentFit="cover"
+            transition={250}
+            onError={() => setImageFailed(true)}
+            style={{ position: 'absolute', inset: 0 }}
+          />
         ) : (
-          // Most feeds have no picture: the source's name stands in, over the accent light.
-          <View
-            className="absolute inset-0 px-6 pt-20"
-            style={{
-              backgroundImage: `radial-gradient(ellipse at 20% 0%, ${ACCENT.glowMid} 0%, ${ACCENT.glowEdge} 38%, rgba(0,0,0,0) 72%)`,
-            }}>
-            <ThemedText className="text-[44px] leading-[48px] font-extrabold opacity-30" numberOfLines={3}>
-              {card.source?.name ?? CATEGORY_LABELS[card.category]}
-            </ThemedText>
-          </View>
+          <ArticleCover article={card} />
         )}
 
         <Animated.View

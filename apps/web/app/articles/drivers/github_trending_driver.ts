@@ -39,7 +39,6 @@ export default class GithubTrendingDriver implements FeedDriver {
       url: repository.html_url,
       title: repository.full_name,
       summary: repository.description ?? '',
-      imageUrl: repository.owner.avatar_url,
       author: repository.owner.login,
       popularity: repository.stargazers_count,
       topics: [repository.language?.toLowerCase(), ...(repository.topics ?? [])].flatMap(

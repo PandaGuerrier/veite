@@ -82,7 +82,7 @@ export class AiRequestSchema extends BaseModel {
 }
 
 export class ArticleSchema extends BaseModel {
-  static $columns = ['author', 'category', 'createdAt', 'externalId', 'imageUrl', 'popularity', 'publishedAt', 'severity', 'sourceUuid', 'summary', 'title', 'topics', 'updatedAt', 'url', 'uuid'] as const
+  static $columns = ['author', 'category', 'createdAt', 'externalId', 'imageCheckedAt', 'imageUrl', 'popularity', 'publishedAt', 'severity', 'sourceUuid', 'summary', 'title', 'topics', 'updatedAt', 'url', 'uuid'] as const
   $columns = ArticleSchema.$columns
   @column()
   declare author: string | null
@@ -92,6 +92,8 @@ export class ArticleSchema extends BaseModel {
   declare createdAt: DateTime
   @column()
   declare externalId: string
+  @column.dateTime()
+  declare imageCheckedAt: DateTime | null
   @column()
   declare imageUrl: string | null
   @column()
