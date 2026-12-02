@@ -32,7 +32,7 @@ type PageProps = InertiaProps<{
 export default function PushAnnouncementsPage({ reach, storeUrls, minVersion }: PageProps) {
   const [confirming, setConfirming] = useState(false)
   const { data, setData, errors, post, processing } = useForm({
-    title: 'Nouvelle version de Moviess 🚀',
+    title: 'Nouvelle version de Veite 🚀',
     body: 'Mets à jour l’app pour profiter des nouveautés. Touche ici pour l’installer.',
   })
   const devices = reach.ios + reach.android

@@ -26,9 +26,6 @@ export default function AppTabs() {
           <TabTrigger name="library" href="/library" asChild>
             <TabButton>Ma liste</TabButton>
           </TabTrigger>
-          <TabTrigger name="friends" href="/friends" asChild>
-            <TabButton>Amis</TabButton>
-          </TabTrigger>
           <TabTrigger name="account" href="/account" asChild>
             <TabButton>Compte</TabButton>
           </TabTrigger>
@@ -58,7 +55,7 @@ export function CustomTabList(props: TabListProps) {
       <ThemedView type="backgroundElement"
         className="max-w-[800px] grow flex-row items-center gap-2 rounded-[32px] px-8 py-2">
         <ThemedText type="smallBold" className="mr-auto">
-          Moviess
+          Veite
         </ThemedText>
 
         {props.children}

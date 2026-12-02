@@ -11,8 +11,6 @@ export type User = {
   companyName: string | null;
   avatarUrl: string | null;
   profileCompleted: boolean;
-  /** The taste onboarding (eras, kinds of cinema, evaluation) is done. */
-  tasteCompleted: boolean;
 };
 
 type Session = { data: { token: string; user: User } };

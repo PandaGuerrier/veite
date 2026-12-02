@@ -9,8 +9,8 @@ export default function Page() {
   return (
     <MarketingLayout>
       <Seo
-        title="Politique de confidentialité · Moviess"
-        description="Ce que Moviess collecte, pourquoi, et comment exercer tes droits."
+        title="Politique de confidentialité · Veite"
+        description="Ce que Veite collecte, pourquoi, et comment exercer tes droits."
       />
       <Container className="flex max-w-2xl flex-col gap-8 py-16">
         <Title as="h1" size="lg">

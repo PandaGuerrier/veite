@@ -8,5 +8,5 @@ export default function Index() {
 
   if (status !== 'authenticated') return <Redirect href="/welcome" />;
   if (!user.profileCompleted) return <Redirect href="/onboarding" />;
-  return <Redirect href={user.tasteCompleted ? '/discover' : '/taste'} />;
+  return <Redirect href={'/discover'} />;
 }

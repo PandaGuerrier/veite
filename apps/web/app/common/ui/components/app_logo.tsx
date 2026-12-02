@@ -11,7 +11,7 @@ export function AppLogo() {
       </div>
       <div className="ml-1 grid flex-1 text-left leading-tight text-sm">
         <Title variant={'primary'} size={'xs'}>
-          Moviess
+          Veite
         </Title>
         <span className={'font-bold'}>Quoi regarder ce soir ?</span>
       </div>

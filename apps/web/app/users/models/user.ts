@@ -4,7 +4,6 @@ import attachmentManager from '@jrmc/adonis-attachment/services/main'
 import { DbAccessTokensProvider } from '@adonisjs/auth/access_tokens'
 import { compose } from '@adonisjs/core/helpers'
 import { beforeSave, column } from '@adonisjs/lucid/orm'
-import type { DateTime } from 'luxon'
 
 import BaseModel from '#common/models/base_model'
 
@@ -28,9 +27,6 @@ export default class User extends compose(BaseModel, withRoles()) {
 
   @column()
   declare email: string
-
-  @column.dateTime()
-  declare tasteCompletedAt: DateTime | null
 
   @attachment({ preComputeUrl: false, folder: 'avatars' })
   declare avatar: Attachment | null

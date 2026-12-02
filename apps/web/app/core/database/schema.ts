@@ -81,6 +81,41 @@ export class AiRequestSchema extends BaseModel {
   declare uuid: string
 }
 
+export class ArticleSchema extends BaseModel {
+  static $columns = ['author', 'category', 'createdAt', 'externalId', 'imageUrl', 'popularity', 'publishedAt', 'severity', 'sourceUuid', 'summary', 'title', 'topics', 'updatedAt', 'url', 'uuid'] as const
+  $columns = ArticleSchema.$columns
+  @column()
+  declare author: string | null
+  @column()
+  declare category: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare externalId: string
+  @column()
+  declare imageUrl: string | null
+  @column()
+  declare popularity: number
+  @column.dateTime()
+  declare publishedAt: DateTime
+  @column()
+  declare severity: string | null
+  @column()
+  declare sourceUuid: string
+  @column()
+  declare summary: string
+  @column()
+  declare title: string
+  @column()
+  declare topics: any
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare url: string
+  @column({ isPrimary: true })
+  declare uuid: string
+}
+
 export class AuthAccessTokenSchema extends BaseModel {
   static $columns = ['abilities', 'createdAt', 'expiresAt', 'hash', 'id', 'lastUsedAt', 'name', 'tokenableId', 'type', 'updatedAt'] as const
   $columns = AuthAccessTokenSchema.$columns
@@ -117,86 +152,6 @@ export class EmailChangeSchema extends BaseModel {
   declare expiresAt: DateTime
   @column()
   declare tokenHash: string
-  @column.dateTime({ autoCreate: true, autoUpdate: true })
-  declare updatedAt: DateTime | null
-  @column()
-  declare userUuid: string
-  @column({ isPrimary: true })
-  declare uuid: string
-}
-
-export class FriendshipSchema extends BaseModel {
-  static $columns = ['acceptedAt', 'addresseeUuid', 'createdAt', 'requesterUuid', 'status', 'updatedAt', 'uuid'] as const
-  $columns = FriendshipSchema.$columns
-  @column.dateTime()
-  declare acceptedAt: DateTime | null
-  @column()
-  declare addresseeUuid: string
-  @column.dateTime({ autoCreate: true })
-  declare createdAt: DateTime
-  @column()
-  declare requesterUuid: string
-  @column()
-  declare status: string
-  @column.dateTime({ autoCreate: true, autoUpdate: true })
-  declare updatedAt: DateTime | null
-  @column({ isPrimary: true })
-  declare uuid: string
-}
-
-export class LibraryEntrySchema extends BaseModel {
-  static $columns = ['createdAt', 'genreIds', 'mediaType', 'posterPath', 'rating', 'releaseYear', 'review', 'status', 'title', 'tmdbId', 'updatedAt', 'userUuid', 'uuid', 'watchedAt'] as const
-  $columns = LibraryEntrySchema.$columns
-  @column.dateTime({ autoCreate: true })
-  declare createdAt: DateTime
-  @column()
-  declare genreIds: any
-  @column()
-  declare mediaType: string
-  @column()
-  declare posterPath: string | null
-  @column()
-  declare rating: number | null
-  @column()
-  declare releaseYear: number | null
-  @column()
-  declare review: string | null
-  @column()
-  declare status: string
-  @column()
-  declare title: string
-  @column()
-  declare tmdbId: number
-  @column.dateTime({ autoCreate: true, autoUpdate: true })
-  declare updatedAt: DateTime | null
-  @column()
-  declare userUuid: string
-  @column({ isPrimary: true })
-  declare uuid: string
-  @column.dateTime()
-  declare watchedAt: DateTime | null
-}
-
-export class LibraryListEntrySchema extends BaseModel {
-  static $columns = ['createdAt', 'entryUuid', 'listUuid'] as const
-  $columns = LibraryListEntrySchema.$columns
-  @column.dateTime({ autoCreate: true })
-  declare createdAt: DateTime
-  @column()
-  declare entryUuid: string
-  @column({ isPrimary: true })
-  declare listUuid: string
-}
-
-export class LibraryListSchema extends BaseModel {
-  static $columns = ['createdAt', 'name', 'status', 'updatedAt', 'userUuid', 'uuid'] as const
-  $columns = LibraryListSchema.$columns
-  @column.dateTime({ autoCreate: true })
-  declare createdAt: DateTime
-  @column()
-  declare name: string
-  @column()
-  declare status: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
   @column()
@@ -300,33 +255,31 @@ export class RoleSchema extends BaseModel {
   declare uuid: string
 }
 
-export class ShareSchema extends BaseModel {
-  static $columns = ['createdAt', 'mediaType', 'message', 'posterPath', 'rating', 'recipientUuid', 'releaseYear', 'seenAt', 'senderUuid', 'title', 'tmdbId', 'updatedAt', 'uuid'] as const
-  $columns = ShareSchema.$columns
+export class SourceSchema extends BaseModel {
+  static $columns = ['category', 'createdAt', 'driver', 'isActive', 'key', 'lastError', 'lastFetchedAt', 'name', 'topics', 'updatedAt', 'url', 'uuid'] as const
+  $columns = SourceSchema.$columns
+  @column()
+  declare category: string
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
   @column()
-  declare mediaType: string
+  declare driver: string
   @column()
-  declare message: string | null
+  declare isActive: boolean
   @column()
-  declare posterPath: string | null
+  declare key: string
   @column()
-  declare rating: number | null
-  @column()
-  declare recipientUuid: string
-  @column()
-  declare releaseYear: number | null
+  declare lastError: string | null
   @column.dateTime()
-  declare seenAt: DateTime | null
+  declare lastFetchedAt: DateTime | null
   @column()
-  declare senderUuid: string
+  declare name: string
   @column()
-  declare title: string
-  @column()
-  declare tmdbId: number
+  declare topics: any
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
+  @column()
+  declare url: string
   @column({ isPrimary: true })
   declare uuid: string
 }
@@ -357,62 +310,14 @@ export class SubscriptionSchema extends BaseModel {
 }
 
 export class SwipeSchema extends BaseModel {
-  static $columns = ['createdAt', 'direction', 'genreIds', 'mediaType', 'moods', 'tmdbId', 'updatedAt', 'userUuid', 'uuid'] as const
+  static $columns = ['articleUuid', 'createdAt', 'direction', 'updatedAt', 'userUuid', 'uuid'] as const
   $columns = SwipeSchema.$columns
+  @column()
+  declare articleUuid: string
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
   @column()
   declare direction: string
-  @column()
-  declare genreIds: any
-  @column()
-  declare mediaType: string
-  @column()
-  declare moods: any
-  @column()
-  declare tmdbId: number
-  @column.dateTime({ autoCreate: true, autoUpdate: true })
-  declare updatedAt: DateTime | null
-  @column()
-  declare userUuid: string
-  @column({ isPrimary: true })
-  declare uuid: string
-}
-
-export class TasteProfileSchema extends BaseModel {
-  static $columns = ['createdAt', 'eras', 'providers', 'tastes', 'updatedAt', 'userUuid', 'uuid'] as const
-  $columns = TasteProfileSchema.$columns
-  @column.dateTime({ autoCreate: true })
-  declare createdAt: DateTime
-  @column()
-  declare eras: any
-  @column()
-  declare providers: any
-  @column()
-  declare tastes: any
-  @column.dateTime({ autoCreate: true, autoUpdate: true })
-  declare updatedAt: DateTime | null
-  @column()
-  declare userUuid: string
-  @column({ isPrimary: true })
-  declare uuid: string
-}
-
-export class TasteSampleSchema extends BaseModel {
-  static $columns = ['createdAt', 'genreIds', 'liked', 'mediaType', 'title', 'tmdbId', 'updatedAt', 'userUuid', 'uuid'] as const
-  $columns = TasteSampleSchema.$columns
-  @column.dateTime({ autoCreate: true })
-  declare createdAt: DateTime
-  @column()
-  declare genreIds: any
-  @column()
-  declare liked: boolean
-  @column()
-  declare mediaType: string
-  @column()
-  declare title: string
-  @column()
-  declare tmdbId: number
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
   @column()
@@ -435,7 +340,7 @@ export class UserRoleSchema extends BaseModel {
 }
 
 export class UserSchema extends BaseModel {
-  static $columns = ['avatar', 'companyName', 'createdAt', 'email', 'firstName', 'fullName', 'lastName', 'tasteCompletedAt', 'updatedAt', 'username', 'uuid'] as const
+  static $columns = ['avatar', 'companyName', 'createdAt', 'email', 'firstName', 'fullName', 'lastName', 'updatedAt', 'username', 'uuid'] as const
   $columns = UserSchema.$columns
   @column()
   declare avatar: any | null
@@ -451,8 +356,6 @@ export class UserSchema extends BaseModel {
   declare fullName: string | null
   @column()
   declare lastName: string | null
-  @column.dateTime()
-  declare tasteCompletedAt: DateTime | null
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
   @column()

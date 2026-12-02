@@ -12,7 +12,7 @@ import UserTransformer from '#users/transformers/user_transformer'
 import { requestEmailChangeValidator, verifyEmailChangeValidator } from '#users/validators/users'
 
 function appConfirmUrl(params: { token: string } | { error: string }): string {
-  const url = new URL(`${env.get('MOBILE_APP_SCHEME', 'moviess')}://confirm-email`)
+  const url = new URL(`${env.get('MOBILE_APP_SCHEME', 'veite')}://confirm-email`)
   for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value)
   return url.toString()
 }

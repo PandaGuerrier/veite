@@ -6,11 +6,8 @@ import { SafeAreaView } from '@/components/safe-area-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { BottomTabInset, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/providers/auth-provider';
-import { LetterboxdImport } from '@/features/movies/components/letterboxd-import';
-import { tasteApi } from '@/features/taste/api/taste-api';
 import { haptics } from '@/lib/haptics';
 
 import { accountApi } from '../api/account-api';
@@ -19,14 +16,14 @@ import { EmailForm } from '../components/email-form';
 import { ProfileForm } from '../components/profile-form';
 
 export default function AccountScreen() {
-  const { user, token, signOut, updateUser } = useAuth();
+  const { user, token, signOut } = useAuth();
   const [deleting, setDeleting] = useState(false);
 
   function confirmDelete() {
     haptics.warning();
     Alert.alert(
       'Supprimer mon compte',
-      'Ton compte, tes films vus, tes notes et tes amis seront définitivement supprimés.',
+      'Ton compte, tes swipes et ta liste seront définitivement supprimés.',
       [
         { text: 'Annuler', style: 'cancel' },
         {
@@ -73,23 +70,6 @@ export default function AccountScreen() {
           <ProfileForm />
           <EmailForm />
 
-          <Card title="Mes plateformes" description="Le swipe ne propose que ce qui est dessus. Aucune : tout est proposé.">
-            <Button title="Modifier mes plateformes" variant="secondary" onPress={() => router.push('/platforms')} />
-          </Card>
-
-          <LetterboxdImport />
-
-          {__DEV__ && (
-            <Button
-              title="Refaire l'onboarding (dev)"
-              variant="outline"
-              onPress={async () => {
-                const { data } = await tasteApi.restart(token!);
-                // The route guard sees `tasteCompleted: false` and opens the onboarding.
-                await updateUser(data);
-              }}
-            />
-          )}
           {__DEV__ && (
             <Button
               title="Voir l'écran de mise à jour (dev)"

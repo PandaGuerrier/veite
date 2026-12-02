@@ -36,7 +36,7 @@ function appleIdentityToken(claims: Record<string, unknown> = {}) {
   const header = encode({ alg: 'RS256', kid: 'test-kid' })
   const payload = encode({
     iss: 'https://appleid.apple.com',
-    aud: 'com.pandaguerrier.moviess',
+    aud: 'com.pandaguerrier.veite',
     exp: Math.floor(Date.now() / 1000) + 600,
     email: 'apple@example.test',
     ...claims,
@@ -96,7 +96,7 @@ test.group('API /api/v1/auth (magic link mobile)', (group) => {
     const response = await client.get(path).redirects(0)
 
     response.assertStatus(302)
-    assert.equal(response.header('location'), `moviess://auth/callback?token=${token}`)
+    assert.equal(response.header('location'), `veite://auth/callback?token=${token}`)
     assert.isNotNull(await MagicLink.findByToken(token))
   })
 
@@ -105,7 +105,7 @@ test.group('API /api/v1/auth (magic link mobile)', (group) => {
 
     const response = await client.get(`/api/v1/auth/magic-link/${token}`).redirects(0)
 
-    assert.equal(response.header('location'), 'moviess://auth/callback?error=invalid_link')
+    assert.equal(response.header('location'), 'veite://auth/callback?error=invalid_link')
   })
 
   test('POST /magic-link/verify cria o user e devolve um token', async ({ client, assert }) => {
@@ -252,7 +252,7 @@ test.group('API /api/v1/auth (magic link mobile)', (group) => {
     const location = new URL(response.header('location')!)
     assert.equal(
       `${location.protocol}//${location.host}${location.pathname}`,
-      'moviess://auth/callback'
+      'veite://auth/callback'
     )
     const token = location.searchParams.get('token')!
     assert.isNotNull(await MagicLink.findByToken(token))

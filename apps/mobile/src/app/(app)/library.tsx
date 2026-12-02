@@ -1,1 +1,1 @@
-export { default } from '@/features/movies/screens/library-screen';
+export { default } from '@/features/articles/screens/library-screen';

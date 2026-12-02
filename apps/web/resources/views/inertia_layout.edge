@@ -11,12 +11,12 @@
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('resources/images/apple-touch-icon.png')}}">
 
     {{-- Only the public pages are indexable; they set their own tags through the <Seo> component. --}}
-    @if(!['marketing/show', 'movies/titles/show'].includes(page.component))
+    @if(!['marketing/show'].includes(page.component))
       <meta name="robots" content="noindex, nofollow" />
     @end
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Moviess" />
+    <meta property="og:site_name" content="Veite" />
     <meta property="og:locale" content="fr_FR" />
 
     @if(page.component === 'marketing/show')
@@ -26,13 +26,13 @@
           "@graph": [
             {
               "@type": "Organization",
-              "name": "Moviess",
+              "name": "Veite",
               "url": "{{ config('app.appUrl') }}",
               "slogan": "Vos bureaux, privés."
             },
             {
               "@type": "WebSite",
-              "name": "Moviess",
+              "name": "Veite",
               "url": "{{ config('app.appUrl') }}",
               "inLanguage": "fr-FR"
             }
@@ -44,7 +44,7 @@
     {{-- With SSR, <Seo> already renders the title; a second one would be a duplicate. --}}
     @if(!(page.ssrHead || []).join('').includes('<title'))
       <title data-inertia>
-        Moviess
+        Veite
       </title>
     @end
 

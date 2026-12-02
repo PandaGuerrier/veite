@@ -4,24 +4,24 @@ import { Text, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
 import { SafeAreaView } from '@/components/safe-area-view';
-import { VioletGlow } from '@/components/violet-glow';
+import { Glow } from '@/components/glow';
 import { CINEMA, CinemaButton } from '@/features/auth/components/cinema-backdrop';
-import { PosterWall } from '@/features/auth/components/poster-wall';
-import { useShowcasePosters } from '@/features/auth/hooks/use-showcase-posters';
+import { HeadlineWall } from '@/features/auth/components/headline-wall';
+import { useShowcaseHeadlines } from '@/features/auth/hooks/use-showcase-headlines';
 import { haptics } from '@/lib/haptics';
 
 /**
- * Blocks a build the API no longer serves: drifting posters washed in violet, the light
+ * Blocks a build the API no longer serves: drifting headlines washed in orange, the light
  * rising over them, and one way out, the store page.
  */
 export function UpdateRequired({ storeUrl, onClose }: { storeUrl: string; onClose?: () => void }) {
-  const posters = useShowcasePosters();
+  const headlines = useShowcaseHeadlines();
 
   return (
     <View style={{ flex: 1, backgroundColor: '#000' }}>
       <StatusBar style="light" />
-      <PosterWall posters={posters} />
-      {/* The whole screen turns violet, the posters still showing through. */}
+      <HeadlineWall headlines={headlines} />
+      {/* The whole screen turns orange, the headlines still showing through. */}
       <Animated.View
         entering={FadeIn.duration(1400)}
         pointerEvents="none"
@@ -29,10 +29,10 @@ export function UpdateRequired({ storeUrl, onClose }: { storeUrl: string; onClos
           position: 'absolute',
           inset: 0,
           backgroundImage:
-            'linear-gradient(to bottom, rgba(76,29,149,0.72) 0%, rgba(109,40,217,0.82) 55%, rgba(91,33,182,0.96) 100%)',
+            'linear-gradient(to bottom, rgba(124,45,18,0.72) 0%, rgba(194,65,12,0.82) 55%, rgba(154,52,18,0.96) 100%)',
         }}
       />
-      <VioletGlow mode="rise" />
+      <Glow mode="rise" />
       <SafeAreaView className="flex-1">
         <View className="flex-1 justify-end gap-8 px-6 pb-4">
           <Animated.View entering={FadeInDown.delay(1100).duration(600)} className="gap-3">
@@ -40,7 +40,7 @@ export function UpdateRequired({ storeUrl, onClose }: { storeUrl: string; onClos
               Nouvelle version dispo
             </Text>
             <Text style={{ color: 'rgba(255,255,255,0.85)', fontSize: 17, lineHeight: 24 }}>
-              Mets à jour Moviess pour continuer à swiper : cette version n&apos;est plus prise en charge.
+              Mets à jour Veite pour continuer à swiper : cette version n&apos;est plus prise en charge.
             </Text>
           </Animated.View>
           <Animated.View entering={FadeIn.delay(1600).duration(500)}>

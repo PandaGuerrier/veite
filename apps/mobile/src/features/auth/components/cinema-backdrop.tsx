@@ -2,8 +2,8 @@ import { StatusBar } from 'expo-status-bar';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
-import { useShowcasePosters } from '../hooks/use-showcase-posters';
-import { PosterWall } from './poster-wall';
+import { useShowcaseHeadlines } from '../hooks/use-showcase-headlines';
+import { HeadlineWall } from './headline-wall';
 
 export const CINEMA = {
   white: '#ffffff',
@@ -12,16 +12,16 @@ export const CINEMA = {
 };
 
 /**
- * The always-dark backdrop of the screens before the app: drifting posters fading into
- * black. Always dark whatever the system theme: the posters need a cinema-like backdrop.
+ * The always-dark backdrop of the screens before the app: drifting headlines fading into
+ * black. Always dark whatever the system theme.
  */
 export function CinemaBackdrop({ children, fadeFrom = '35%' }: { children: ReactNode; fadeFrom?: string }) {
-  const posters = useShowcasePosters();
+  const headlines = useShowcaseHeadlines();
 
   return (
     <View style={{ flex: 1, backgroundColor: '#000' }}>
       <StatusBar style="light" />
-      <PosterWall posters={posters} />
+      <HeadlineWall headlines={headlines} />
       <View
         pointerEvents="none"
         style={{
@@ -39,7 +39,7 @@ export function CinemaLogo({ tagline }: { tagline?: string }) {
   return (
     <View className="gap-2">
       <Text style={{ color: CINEMA.white, fontSize: 44, lineHeight: 48, fontWeight: '800', letterSpacing: -1 }}>
-        Moviess
+        Veite
       </Text>
       {tagline && (
         <Text style={{ color: CINEMA.white, fontSize: 22, lineHeight: 28, fontWeight: '600' }}>{tagline}</Text>

@@ -1,33 +1,21 @@
 {
   "expo": {
-    "name": "Moviess",
-    "slug": "moviess",
-    "version": "1.2.0",
+    "name": "Veite",
+    "slug": "veite",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "moviess",
+    "scheme": "veite",
     "userInterfaceStyle": "dark",
     "ios": {
       "icon": "./assets/images/icon.png",
-      "bundleIdentifier": "com.pandaguerrier.moviess",
+      "bundleIdentifier": "com.pandaguerrier.veite",
       "usesAppleSignIn": true,
       "appleTeamId": "7X9HX352A7",
-      "buildNumber": "6",
+      "buildNumber": "1",
       "supportsTablet": false,
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false,
-        "CFBundleDocumentTypes": [
-          {
-            "CFBundleTypeName": "Export Letterboxd",
-            "CFBundleTypeRole": "Viewer",
-            "LSHandlerRank": "Alternate",
-            "LSItemContentTypes": [
-              "public.zip-archive",
-              "com.pkware.zip-archive"
-            ]
-          }
-        ],
-        "LSSupportsOpeningDocumentsInPlace": false
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
@@ -37,26 +25,7 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false,
-      "intentFilters": [
-        {
-          "action": "VIEW",
-          "category": [
-            "DEFAULT",
-            "BROWSABLE"
-          ],
-          "data": [
-            {
-              "scheme": "content",
-              "mimeType": "application/zip"
-            },
-            {
-              "scheme": "file",
-              "mimeType": "application/zip"
-            }
-          ]
-        }
-      ]
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "server",
@@ -87,8 +56,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Moviess accède à tes photos pour choisir ta photo de profil.",
-          "cameraPermission": "Moviess utilise l'appareil photo pour prendre ta photo de profil."
+          "photosPermission": "Veite accède à tes photos pour choisir ta photo de profil.",
+          "cameraPermission": "Veite utilise l'appareil photo pour prendre ta photo de profil."
         }
       ]
     ],
@@ -96,19 +65,9 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "extra": {
-      "eas": {
-        "projectId": "b7417e0d-fcff-458b-9cde-ddc1a5174107"
-      }
-    },
     "owner": "pandaguerrier",
     "runtimeVersion": {
       "policy": "appVersion"
-    },
-    "updates": {
-      "url": "https://u.expo.dev/b7417e0d-fcff-458b-9cde-ddc1a5174107",
-      "checkAutomatically": "ON_LOAD",
-      "fallbackToCacheTimeout": 0
     }
   }
 }

@@ -17,7 +17,7 @@ export default class extends BaseSchema {
         .onDelete('CASCADE')
       table.string('provider_customer_id').notNullable().unique()
       table.string('provider_subscription_id').nullable().unique()
-      // The plan paid for, matched on the Stripe product; null for a product Moviess doesn't know.
+      // The plan paid for, matched on the Stripe product; null for a product Veite doesn't know.
       table.uuid('plan_uuid').nullable().references('uuid').inTable('plans').onDelete('SET NULL')
       // Stripe's own status (`active`, `trialing`, `past_due`, `canceled`…), `none` before any.
       table.string('status', 32).notNullable().defaultTo('none')

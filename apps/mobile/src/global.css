@@ -22,7 +22,7 @@
   --warning-subtle: #ffefd6;
   --success: #30a46c;
   --warning: #f76b15;
-  --accent: #8b5cf6;
+  --accent: #f97316;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -37,7 +37,7 @@
     --warning-subtle: #331e0b;
     --success: #30a46c;
     --warning: #f76b15;
-    --accent: #a78bfa;
+    --accent: #fb923c;
   }
 }
 

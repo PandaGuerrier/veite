@@ -17,7 +17,7 @@ type ButtonProps = PressableProps & {
 const variants: Record<ButtonVariant, { container: string; text: string }> = {
   primary: { container: 'bg-text', text: 'text-background' },
   secondary: { container: 'bg-background-element', text: 'text-text' },
-  // A translucent pill: reads on black as on the violet light, where a grey outline went muddy.
+  // A translucent pill: reads on black as on the orange light, where a grey outline went muddy.
   outline: { container: 'border border-[rgba(255,255,255,0.18)] bg-[rgba(255,255,255,0.1)]', text: 'text-text' },
   ghost: { container: 'bg-transparent active:bg-background-element', text: 'text-text' },
   danger: { container: 'bg-danger', text: 'text-white' },

@@ -31,12 +31,6 @@ const i18nConfig = defineConfig({
     loaders.fs({
       location: app.makePath('app/payments/resources/lang'),
     }),
-    loaders.fs({
-      location: app.makePath('app/movies/resources/lang'),
-    }),
-    loaders.fs({
-      location: app.makePath('app/friends/resources/lang'),
-    }),
   ],
 })
 

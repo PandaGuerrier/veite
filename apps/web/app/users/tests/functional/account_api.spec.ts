@@ -160,7 +160,7 @@ test.group('API /api/v1/account (mobile)', (group) => {
     const response = await client.get(path).redirects(0)
 
     response.assertStatus(302)
-    assert.equal(response.header('location'), `moviess://confirm-email?token=${token}`)
+    assert.equal(response.header('location'), `veite://confirm-email?token=${token}`)
     assert.isNotNull(await EmailChange.findByToken(token))
   })
 
@@ -170,7 +170,7 @@ test.group('API /api/v1/account (mobile)', (group) => {
 
     const response = await client.get(`/api/v1/account/email/${token}`).redirects(0)
 
-    assert.equal(response.header('location'), 'moviess://confirm-email?error=invalid_link')
+    assert.equal(response.header('location'), 'veite://confirm-email?error=invalid_link')
   })
 
   test('POST /account/email/verify applique la nouvelle adresse une seule fois', async ({

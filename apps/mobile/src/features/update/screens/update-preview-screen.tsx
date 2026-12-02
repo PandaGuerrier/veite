@@ -7,7 +7,7 @@ import { UpdateRequired } from '../components/update-required';
 export default function UpdatePreviewScreen() {
   return (
     <UpdateRequired
-      storeUrl={Platform.OS === 'ios' ? 'https://apps.apple.com/search?term=moviess' : 'https://play.google.com/store'}
+      storeUrl={Platform.OS === 'ios' ? 'https://apps.apple.com/search?term=veite' : 'https://play.google.com/store'}
       onClose={() => router.back()}
     />
   );

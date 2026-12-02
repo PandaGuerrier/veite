@@ -43,7 +43,7 @@ src/
 - A route file is a re-export, nothing else: `export { default } from '@/features/auth/screens/login-screen';`
 - Layouts (`_layout.tsx`) stay in `src/app/` — navigator config and `Stack.Protected` guards are routing.
 - New feature → new `src/features/<feature>/` folder. Code used by two features moves to `components/`, `lib/` or `hooks/`.
-- Existing features: `auth` (magic link, Apple, Google, onboarding guard), `movies` (swipe deck, search, library, title page), `friends` (friends, shares), `account` (profile, avatar, email change), `taste` (onboarding: eras, kinds of cinema, platforms, evaluation).
+- Existing features: `auth` (magic link, Apple, Google, onboarding guard), `articles` (swipe deck, search, liked list), `account` (profile, avatar, email change).
 
 ## Navigation & Routing
 

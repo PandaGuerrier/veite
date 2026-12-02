@@ -13,7 +13,7 @@ type AuthScreenProps = {
 };
 
 /**
- * Posters on top, the form in a sheet at the bottom. The sheet keeps the theme colours,
+ * Headlines on top, the form in a sheet at the bottom. The sheet keeps the theme colours,
  * so the shared fields and buttons stay readable in light and dark mode alike.
  */
 export function AuthScreen({ title, subtitle, children }: AuthScreenProps) {

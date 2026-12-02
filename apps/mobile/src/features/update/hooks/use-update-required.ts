@@ -8,8 +8,8 @@ import { compareVersions } from '../lib/compare-versions';
 
 /** Where to update when the API doesn't name the store page: a search does the job. */
 const FALLBACK_STORE_URL = Platform.select({
-  ios: 'https://apps.apple.com/search?term=moviess',
-  default: 'https://play.google.com/store/search?q=moviess&c=apps',
+  ios: 'https://apps.apple.com/search?term=veite',
+  default: 'https://play.google.com/store/search?q=veite&c=apps',
 });
 
 /**

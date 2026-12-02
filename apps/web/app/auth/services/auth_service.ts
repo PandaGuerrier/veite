@@ -58,7 +58,7 @@ export default class AuthService {
 
       const claims = JSON.parse(Buffer.from(payload, 'base64url').toString())
       if (claims.iss !== APPLE_ISSUER) return null
-      if (claims.aud !== env.get('APPLE_CLIENT_ID', 'com.pandaguerrier.moviess')) return null
+      if (claims.aud !== env.get('APPLE_CLIENT_ID', 'com.pandaguerrier.veite')) return null
       if (typeof claims.exp !== 'number' || claims.exp * 1000 <= Date.now()) return null
       if (typeof claims.email !== 'string') return null
 

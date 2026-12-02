@@ -32,7 +32,7 @@ Before reporting completion:
 
 ## Architecture — module per bounded context
 
-Every bounded context lives at `app/<mod>/` as a self-contained module. A module owns the ubiquitous language of one context and may hold multiple aggregates inside — modules are **not** 1:1 with aggregates. Existing modules: `auth`, `users`, `marketing`, `ai`, `payments`, `movies`, `friends`, `groups`, `common`, `core`. Each module dir is aliased as `#<mod>/*` in `apps/web/package.json` → `"imports"` — see the `module-scaffolding` skill to add one.
+Every bounded context lives at `app/<mod>/` as a self-contained module. A module owns the ubiquitous language of one context and may hold multiple aggregates inside — modules are **not** 1:1 with aggregates. Existing modules: `auth`, `users`, `marketing`, `ai`, `payments`, `articles`, `common`, `core`. Each module dir is aliased as `#<mod>/*` in `apps/web/package.json` → `"imports"` — see the `module-scaffolding` skill to add one.
 
 ```
 app/<module>/
@@ -61,7 +61,7 @@ All business logic (reads and writes) lives in services: one class per aggregate
 
 ### Dependency direction
 
-Feature modules (`auth`, `users`, `marketing`) depend only on `common`, `core`, and themselves. Sanctioned exceptions: `auth → users` — auth is behavior over the identity aggregate that `users` owns. `ai → users` and `payments → users` — their policies check the `PERMISSIONS` catalog, and AI calls / subscriptions belong to a `User`. `movies → ai` — the swipe deck is ranked and pitched through `AiService`, with a plain-scoring fallback when no provider answers. `movies → marketing` — a shared title page opened signed out reuses the marketing shell. `movies → users` — the taste onboarding answers with the account (`UserTransformer.forAccount`) and sets `User.tasteCompletedAt`. `movies → friends` (UI only) — the title page embeds the share dialog. `friends → movies` — shares and the activity feed reference titles (`MediaType`, `CatalogService`, `LibraryService`). `friends → users` — pushes go through `PushTokenService`. `groups → movies` — a group's titles come from `RecommendationService.groupDeck`. `groups → friends` — members are named with `displayName`. `groups → users` — the socket authenticates access tokens. `core` and `common` may import `User`: that's the assumed cost of typed shared props. Don't introduce a new feature→feature dependency without adding it here first.
+Feature modules (`auth`, `users`, `marketing`) depend only on `common`, `core`, and themselves. Sanctioned exceptions: `auth → users` — auth is behavior over the identity aggregate that `users` owns. `ai → users` and `payments → users` — their policies check the `PERMISSIONS` catalog, and AI calls / subscriptions belong to a `User`. `articles → ai` — the swipe deck can be ranked and pitched through `AiService` (off unless `AI_RANKING_ENABLED`), with the plain scoring as the default and the fallback. `core` and `common` may import `User`: that's the assumed cost of typed shared props. Don't introduce a new feature→feature dependency without adding it here first.
 
 ### Naming is wiring
 
