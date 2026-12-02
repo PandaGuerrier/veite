@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="{{ (i18n && i18n.locale) || 'fr' }}" class="dark">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('resources/images/favicon-32x32.png')}}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('resources/images/favicon-16x16.png')}}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('resources/images/apple-touch-icon.png')}}">
+
+    {{-- Only the public pages are indexable; they set their own tags through the <Seo> component. --}}
+    @if(!['marketing/show', 'movies/titles/show'].includes(page.component))
+      <meta name="robots" content="noindex, nofollow" />
+    @end
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Moviess" />
+    <meta property="og:locale" content="fr_FR" />
+
+    @if(page.component === 'marketing/show')
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "name": "Moviess",
+              "url": "{{ config('app.appUrl') }}",
+              "slogan": "Vos bureaux, privés."
+            },
+            {
+              "@type": "WebSite",
+              "name": "Moviess",
+              "url": "{{ config('app.appUrl') }}",
+              "inLanguage": "fr-FR"
+            }
+          ]
+        }
+      </script>
+    @end
+
+    {{-- With SSR, <Seo> already renders the title; a second one would be a duplicate. --}}
+    @if(!(page.ssrHead || []).join('').includes('<title'))
+      <title data-inertia>
+        Moviess
+      </title>
+    @end
+
+    @stack('dumper')
+    @viteReactRefresh()
+    @inertiaHead()
+    @vite(['app/core/ui/app/app.tsx'])
+  </head>
+
+  <body class="min-h-screen font-sans">
+    @inertia()
+  </body>
+
+</html>

@@ -1,0 +1,47 @@
+{
+  "title": "Friends",
+  "add": {
+    "heading": "Add a friend",
+    "description": "Enter their Moviess username.",
+    "placeholder": "username",
+    "submit": "Send request"
+  },
+  "requests": {
+    "incoming": "Received requests",
+    "outgoing": "Sent requests",
+    "accept": "Accept",
+    "decline": "Decline",
+    "cancel": "Cancel"
+  },
+  "list": {
+    "heading": "My friends",
+    "empty": "No friends yet. Add one with their username.",
+    "remove": "Remove"
+  },
+  "inbox": {
+    "heading": "Recommended to you",
+    "empty": "When a friend sends you a title, it shows up here.",
+    "new": "New"
+  },
+  "activity": {
+    "heading": "What your friends watched",
+    "empty": "Your friends' activity will show up here."
+  },
+  "share": {
+    "heading": "Send to friends",
+    "message": "A short note (optional)",
+    "submit": "Send",
+    "no_friends": "Add friends first to send them titles."
+  },
+  "flash": {
+    "requested": "Request sent.",
+    "accepted": "You're now friends.",
+    "shared": "Sent!"
+  },
+  "errors": {
+    "not_found": "No Moviess account with this username.",
+    "self": "That's your own username.",
+    "already": "You're already friends.",
+    "not_friends": "You can only send to your friends."
+  }
+}

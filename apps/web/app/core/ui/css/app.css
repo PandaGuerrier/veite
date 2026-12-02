@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@import '@workspace/ui/globals.css';
+
+/*
+ * adonis-inertia-modal ships a hardcoded white panel; re-skin it with the theme
+ * tokens so it matches the shadcn DialogContent in packages/ui (and dark mode).
+ */
+.im-dialog::backdrop {
+  background: oklch(0 0 0 / 50%);
+  backdrop-filter: blur(4px);
+}
+.im-dialog .im-panel {
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border-radius: calc(var(--radius) * 1.4);
+  padding: 1.5rem;
+  font-size: 0.875rem;
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
+    0 10px 30px oklch(0 0 0 / 35%);
+}
+.im-dialog .im-close-button {
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: calc(var(--radius) - 2px);
+  color: var(--muted-foreground);
+  font-size: 1.25rem;
+}
+.im-dialog .im-close-button:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}

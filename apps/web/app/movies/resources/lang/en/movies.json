@@ -1,0 +1,148 @@
+{
+  "moods": {
+    "feel_good": "Feel good",
+    "niche": "Hidden gems",
+    "laugh": "Laugh",
+    "thrill": "Thrills",
+    "scared": "Get scared",
+    "cry": "Cry",
+    "love": "Romance",
+    "adrenaline": "Adrenaline",
+    "mind_blown": "Mind-blown",
+    "escape": "Escape",
+    "learn": "Learn",
+    "family": "Family",
+    "chill": "Chill",
+    "cozy": "Cozy",
+    "nostalgic": "Nostalgic",
+    "date_night": "Date night",
+    "caliente": "Steamy",
+    "friends_night": "With friends",
+    "kids": "For kids",
+    "sleepy": "Fall asleep to",
+    "drama": "Drama",
+    "touching": "Touching",
+    "dark": "Dark",
+    "mystery": "Mystery",
+    "detective": "Whodunit",
+    "heist": "Heist",
+    "superhero": "Superheroes",
+    "space": "Space",
+    "future": "Future",
+    "fantasy": "Fantasy",
+    "zombies": "Zombies",
+    "weird": "Weird",
+    "adventure": "Adventure",
+    "road_trip": "Road trip",
+    "travel": "Travel",
+    "nature": "Nature",
+    "animals": "Animals",
+    "true_story": "True story",
+    "history": "History",
+    "war": "War",
+    "politics": "Politics",
+    "western": "Western",
+    "music": "Music",
+    "inspired": "Inspired",
+    "animation": "Animation",
+    "reality": "Reality TV",
+    "angry": "Blow off steam"
+  },
+  "media": {
+    "movie": "Movies",
+    "tv": "Series",
+    "movie_one": "Movie",
+    "tv_one": "Series"
+  },
+  "discover": {
+    "title": "Discover",
+    "heading": "What's your mood?",
+    "description": "Pick up to 3 tags, then swipe: right if tempted, left if not, up if you've seen it.",
+    "start": "Let's go",
+    "change_mood": "Change mood",
+    "loading": "Finding something for you…",
+    "empty": "Nothing left for this mood. Try another tag or start over.",
+    "reset": "See passed titles again",
+    "actions": {
+      "pass": "Not for me",
+      "seen": "Seen it",
+      "like": "Tempted"
+    },
+    "ai_badge": "Picked by AI",
+    "match": "{value}% match",
+    "error": "Couldn't load suggestions."
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "A movie, a series…",
+    "trending": "Trending this week",
+    "empty": "No results for “{q}”.",
+    "all": "All",
+    "submit": "Search"
+  },
+  "titles": {
+    "seasons": "{count, plural, one {# season} other {# seasons}}",
+    "minutes": "{count} min",
+    "directed_by": "Directed by",
+    "created_by": "Created by",
+    "cast": "Cast",
+    "signin": "Sign in to add it to your list",
+    "rate": "Your rating",
+    "no_streaming": "Moviess doesn't stream anything: find it on your service or at the cinema.",
+    "share": "Share",
+    "copy_link": "Copy link",
+    "copied": "Link copied",
+    "tmdb": "Data provided by TMDB"
+  },
+  "library": {
+    "title": "My list",
+    "watched": "Watched",
+    "watchlist": "To watch",
+    "empty_watched": "Nothing yet. Mark a title as watched to find it here.",
+    "empty_watchlist": "Swipe right to keep titles to watch.",
+    "actions": {
+      "mark_watched": "I've seen it",
+      "add_watchlist": "To watch",
+      "remove": "Remove"
+    },
+    "flash": {
+      "saved": "Saved.",
+      "removed": "Removed from your list."
+    }
+  },
+  "eras": {
+    "old": "Classics",
+    "mid": "The 2000s",
+    "recent": "Recent"
+  },
+  "tastes": {
+    "romcom": "Romantic comedies",
+    "comedy": "Comedy",
+    "french": "French cinema",
+    "action": "Action",
+    "thriller": "Thriller",
+    "horror": "Horror",
+    "scifi": "Sci-fi",
+    "fantasy": "Fantasy",
+    "animation": "Animation",
+    "anime": "Anime",
+    "korean": "Korean",
+    "drama": "Drama",
+    "romance": "Romance",
+    "crime": "Crime",
+    "history": "History & war",
+    "documentary": "Documentary",
+    "family": "Family",
+    "musical": "Musical",
+    "western": "Western"
+  },
+  "import": {
+    "errors": {
+      "invalid": "This file is not a Letterboxd export. Send the .zip you got from Letterboxd (Settings → Data → Export).",
+      "empty": "No films found in this export.",
+      "no_profile": "No Letterboxd profile with this username.",
+      "empty_profile": "This profile has no recent films in its diary, or it is private.",
+      "unreachable": "Letterboxd is not answering, try again in a moment."
+    }
+  }
+}

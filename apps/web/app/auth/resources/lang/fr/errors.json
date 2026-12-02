@@ -1,0 +1,5 @@
+{
+  "E_TOO_MANY_REQUESTS": "Trop de tentatives, veuillez réessayer plus tard.",
+  "E_VALIDATION_ERROR": "Le formulaire n'a pas pu être enregistré. Veuillez vérifier les erreurs ci-dessus.",
+  "E_AUTHORIZATION_FAILURE": "Vous n'avez pas la permission d'effectuer cette action."
+}

@@ -1,0 +1,44 @@
+{
+  "layout": {
+    "navMain": {
+      "dashboard": "Home",
+      "discover": "Discover",
+      "search": "Search",
+      "library": "My list",
+      "friends": "Friends",
+      "billing": "Subscription",
+      "administration": "Administration",
+      "users": "Users",
+      "roles": "Roles",
+      "stats": "Statistics",
+      "subscriptions": "Subscriptions",
+      "aiProviders": "AI providers",
+      "aiStats": "AI usage",
+      "pushAnnouncements": "Push announcements"
+    },
+    "navUser": {
+      "settings": "Settings",
+      "adminPanel": "Admin panel",
+      "logout": "Log out"
+    }
+  },
+  "table": {
+    "filters": {
+      "clear_filters": "Clear filters",
+      "no_results": "No results found.",
+      "nb_selected": "selected"
+    },
+    "row_actions": {
+      "clear": "Clear"
+    },
+    "no_results": "No results found.",
+    "pagination": {
+      "rows_per_page": "Rows per page",
+      "go_first_page": "Go to first page",
+      "go_previous_page": "Go to previous page",
+      "go_next_page": "Go to next page",
+      "go_last_page": "Go to last page",
+      "page_of": "Page {current} of {total}"
+    }
+  }
+}

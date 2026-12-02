@@ -1,0 +1,14 @@
+**/node_modules
+**/.turbo
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.idea
+.vscode
+**/.DS_Store
+apps/web/build
+apps/web/.adonisjs
+apps/mobile/ios
+apps/mobile/android
+apps/mobile/.expo

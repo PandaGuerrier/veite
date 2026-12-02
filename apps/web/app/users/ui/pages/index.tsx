@@ -1,0 +1,72 @@
+import type { InertiaProps } from '#core/ui/types'
+
+import AdminLayout from '#common/ui/components/admin_layout'
+import Heading from '#common/ui/components/heading'
+import { Main } from '#common/ui/components/main'
+
+import { UsersPrimaryButtons } from '#users/ui/components/users_primary_buttons'
+import UsersTable from '#users/ui/components/users_table'
+import { roleOptions } from '#users/ui/components/users_types'
+
+import { useTranslation } from '#common/ui/hooks/use_translation'
+
+import type { Data } from '@generated/data'
+
+type PageProps = InertiaProps<{
+  users: {
+    data: Data.Users.User.Variants['forList'][]
+    metadata: {
+      total: number
+      perPage: number
+      currentPage: number
+      lastPage: number
+      firstPage: number
+      firstPageUrl?: string
+      lastPageUrl?: string
+      nextPageUrl?: string | null
+      previousPageUrl?: string | null
+    }
+  }
+  roles: Data.Users.Role[]
+  q?: string
+  selectedRoles: string[]
+  sort: string | null
+  order: string | null
+}>
+
+export default function ListUsersPage({
+  users,
+  roles: roleList,
+  q,
+  selectedRoles,
+  sort,
+  order,
+}: PageProps) {
+  const { t } = useTranslation()
+
+  const roles = roleOptions(roleList)
+
+  return (
+    <AdminLayout breadcrumbs={[{ label: t('users.index.page.breadcrumbs.users') }]}>
+      <Main>
+        <Heading
+          title={t('users.index.page.title')}
+          description={t('users.index.page.description')}
+        >
+          <UsersPrimaryButtons />
+        </Heading>
+
+        <div className="flex-1 overflow-auto px-1 py-1 lg:flex-row lg:space-x-12 lg:space-y-0">
+          <UsersTable
+            users={users}
+            roles={roles}
+            q={q}
+            selectedRoles={selectedRoles}
+            sort={sort}
+            order={order}
+          />
+        </div>
+      </Main>
+    </AdminLayout>
+  )
+}

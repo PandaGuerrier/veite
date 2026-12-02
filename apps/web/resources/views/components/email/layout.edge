@@ -1,0 +1,57 @@
+@let(appName = $props.get('appName', 'Moviess'))
+@let(appUrl = $props.get('appUrl', ''))
+@mjml()
+  <mjml>
+    <mj-head>
+      <mj-title>{{ $props.get('title', appName) }}</mj-title>
+      @if($props.has('preview'))
+        <mj-preview>{{ $props.get('preview') }}</mj-preview>
+      @end
+
+      <mj-attributes>
+        <mj-all
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+        />
+        <mj-section background-color="#07070B" />
+        <mj-text color="#B4B6C2" font-size="16px" line-height="1.6" padding="0" align="center" />
+        <mj-button
+          background-color="#ffffff"
+          color="#07070B"
+          font-weight="700"
+          font-size="16px"
+          inner-padding="16px 40px"
+          border-radius="999px"
+          align="center"
+        />
+      </mj-attributes>
+      {{-- Already dark: tell clients not to auto-invert it. --}}
+      <mj-style>
+        :root { color-scheme: dark; supported-color-schemes: dark; }
+        a { color: #ffffff; text-decoration: none; }
+      </mj-style>
+    </mj-head>
+    <mj-body background-color="#07070B" width="600px">
+      <mj-section padding="0">
+        <mj-column>
+          <mj-image
+            src="{{ appUrl }}/mail/hero.jpg"
+            alt="{{ appName }} · Ton prochain film, en un swipe."
+            href="{{ appUrl }}"
+            width="600px"
+            padding="0"
+          />
+        </mj-column>
+      </mj-section>
+      {{{ await $slots.main() }}}
+      <mj-section padding="8px 40px 40px" border-top="1px solid #1C1C24">
+        <mj-column>
+          <mj-text padding="24px 0 0" font-size="12px" line-height="1.7" color="#6E7080">
+            <a href="{{ appUrl }}" style="color:#9A9CAA;text-decoration:none;">{{ appUrl.replace(/^https?:\/\//, '') }}</a>
+            <br />
+            Données films : TMDB
+          </mj-text>
+        </mj-column>
+      </mj-section>
+    </mj-body>
+  </mjml>
+@end

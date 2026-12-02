@@ -1,0 +1,50 @@
+services:
+  web:
+    restart: always
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-https://moviess.juleslofficial.fr}
+    env_file:
+      - .env
+    expose:
+      - '3333'
+    networks:
+      - sail
+    depends_on:
+      pgsql:
+        condition: service_healthy
+    volumes:
+      - 'web_uploads:/app/apps/web/build/tmp'
+
+  pgsql:
+    image: 'postgres:17'
+    restart: always
+    environment:
+      POSTGRES_DB: '${DB_DATABASE:-moviess}'
+      POSTGRES_USER: '${DB_USER:-moviess}'
+      POSTGRES_PASSWORD: '${DB_PASSWORD}'
+    volumes:
+      - 'sailpgsql:/var/lib/postgresql/data'
+    networks:
+      - sail
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-q', '-d', '${DB_DATABASE:-moviess}', '-U', '${DB_USER:-moviess}']
+      retries: 3
+      timeout: 5s
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: always
+    command: tunnel --no-autoupdate run --token ${CF_TOKEN}
+    networks:
+      - sail
+
+networks:
+  sail:
+    driver: bridge
+
+volumes:
+  sailpgsql:
+  web_uploads:

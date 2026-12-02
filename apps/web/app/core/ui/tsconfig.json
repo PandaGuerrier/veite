@@ -1,0 +1,46 @@
+{
+  "extends": "@adonisjs/tsconfig/tsconfig.client.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "jsx": "react-jsx",
+    "paths": {
+      "config/ssr": ["../../../config/ssr"],
+      "@generated/*": ["../../../.adonisjs/client/*"],
+      "~/*": ["./*"]
+    }
+  },
+  "include": [
+    "./**/*.ts",
+    "./**/*.tsx",
+    "../../auth/ui/**/*.ts",
+    "../../auth/ui/**/*.tsx",
+    "../../auth/types/**/*.ts",
+    "../../users/ui/**/*.ts",
+    "../../users/ui/**/*.tsx",
+    "../../users/types/**/*.ts",
+    "../../marketing/ui/**/*.ts",
+    "../../marketing/ui/**/*.tsx",
+    "../../marketing/types/**/*.ts",
+    "../../common/ui/**/*.ts",
+    "../../common/ui/**/*.tsx",
+    "../../common/types/**/*.ts",
+    "../../payments/ui/**/*.ts",
+    "../../payments/ui/**/*.tsx",
+    "../../payments/types/**/*.ts",
+    "../../ai/ui/**/*.ts",
+    "../../ai/ui/**/*.tsx",
+    "../../ai/types/**/*.ts",
+    "../../movies/ui/**/*.ts",
+    "../../movies/ui/**/*.tsx",
+    "../../movies/types/**/*.ts",
+    "../../friends/ui/**/*.ts",
+    "../../friends/ui/**/*.tsx",
+    "../../friends/types/**/*.ts",
+    "../../groups/ui/**/*.ts",
+    "../../groups/ui/**/*.tsx",
+    "../../groups/types/**/*.ts",
+    "../../../config/auth.ts",
+    "../../../.adonisjs/client/**/*.ts",
+    "../../../.adonisjs/server/**/*.d.ts"
+  ]
+}

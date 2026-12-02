@@ -1,0 +1,301 @@
+{
+  "layout": {
+    "title": "Paramètres",
+    "description": "Gérez votre profil et les paramètres de votre compte",
+    "profile": "Profil",
+    "appearance": "Apparence"
+  },
+  "appearance": {
+    "breadcrumbs": {
+      "settings": "Paramètres"
+    },
+    "title": "Apparence",
+    "description": "Personnalisez l'apparence de l'application. Basculez automatiquement entre les thèmes clair et sombre."
+  },
+  "index": {
+    "page": {
+      "title": "Utilisateurs",
+      "description": "Gérez les utilisateurs de votre application",
+      "breadcrumbs": {
+        "users": "Utilisateurs"
+      }
+    },
+    "table": {
+      "columns": {
+        "full_name": "Nom complet",
+        "email": "Email",
+        "role": "Rôle",
+        "created_at": "Créé le"
+      },
+      "filters": {
+        "search_placeholder": "Recherche...",
+        "role": "Rôle",
+        "clear_filters": "Effacer les filtres",
+        "no_results": "Aucun résultat trouvé."
+      },
+      "row_actions": {
+        "impersonate": "Imiter",
+        "edit": "Modifier",
+        "delete": "Supprimer",
+        "open_menu": "Ouvrir menu",
+        "clear": "Effacer"
+      },
+      "not_provided": "Non fourni"
+    },
+    "toolbar": {
+      "invite": "Inviter",
+      "add": "Ajouter"
+    }
+  },
+  "profile": {
+    "breadcrumbs": {
+      "settings": "Paramètres"
+    },
+    "title": "Informations sur le profil",
+    "description": "Mettez à jour votre nom et votre adresse e-mail"
+  },
+  "action": {
+    "create": {
+      "title": "Créer un utilisateur",
+      "description": "Remplissez les informations ci-dessous pour ajouter un nouvel utilisateur. Cliquez sur « Ajouter » lorsque vous avez terminé."
+    },
+    "edit": {
+      "title": "Modifier Utilisateur",
+      "description": "Mettez à jour l'utilisateur ici. Cliquez sur « Enregistrer » lorsque vous avez terminé."
+    },
+    "form": {
+      "full_name": {
+        "label": "Nom complet",
+        "placeholder": "Entrez le nom complet de l'utilisateur"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "Entrez l'e-mail de l'utilisateur"
+      },
+      "role": {
+        "label": "Rôles",
+        "placeholder": "Sélectionnez un rôle"
+      }
+    },
+    "actions": {
+      "cancel": "Annuler",
+      "add": "Ajouter",
+      "save": "Enregistrer",
+      "close": "Fermer"
+    },
+    "toast": {
+      "title": "Vous avez soumis les valeurs suivantes :",
+      "type_success": "Succès",
+      "settings_updated": "{setting} modifié avec succès"
+    }
+  },
+  "delete": {
+    "title": "Supprimer Utilisateur",
+    "description": "Êtes-vous sûr de vouloir supprimer <strong1>{{email}}</strong1> ? Cette action supprimera définitivement l'utilisateur ayant le rôle <strong2>{{role}}</strong2> du système. Cette opération est irréversible.",
+    "confirm_placeholder": "Saisissez votre adresse e-mail pour confirmer la suppression.",
+    "confirm_button": "Supprimer",
+    "alert": {
+      "title": "Attention!",
+      "description": "Soyez prudent, cette opération ne peut pas être annulée."
+    },
+    "toast": {
+      "title": "L'utilisateur suivant a été supprimé :"
+    }
+  },
+  "impersonate": {
+    "title": "Imiter l'utilisateur",
+    "description": "Êtes-vous sûr de vouloir vous faire passer pour <strong1>{{email}}</strong1> ? Cette action vous permettra d'agir comme cet utilisateur (Rôle : <strong2>{{role}}</strong2>) dans le système.",
+    "confirm_button": "Imiter",
+    "alert": {
+      "title": "Note",
+      "description": "Vous pouvez revenir à votre compte d'origine à tout moment en vous déconnectant."
+    },
+    "toast": {
+      "title": "Vous vous faites désormais passer pour l'utilisateur suivant :"
+    }
+  },
+  "invite": {
+    "title": "Inviter un utilisateur",
+    "description": "Invitez de nouveaux utilisateurs à rejoindre votre équipe en leur envoyant une invitation par e-mail. Attribuez-leur un rôle pour définir leur niveau d'accès.",
+    "form": {
+      "email": {
+        "label": "Email",
+        "placeholder": "Entrez l'e-mail de l'utilisateur"
+      },
+      "role": {
+        "label": "Rôle",
+        "placeholder": "Sélectionnez un rôle"
+      },
+      "description": {
+        "label": "Description (optionnel)",
+        "placeholder": "Ajoutez une note personnelle à votre invitation (facultatif)"
+      }
+    },
+    "actions": {
+      "cancel": "Annuler",
+      "submit": "Envoyer l'invitation"
+    },
+    "toast": {
+      "title": "Vous avez soumis les valeurs suivantes :"
+    }
+  },
+  "emails": {
+    "welcome": {
+      "subject": "Bienvenue!",
+      "title": "Bienvenue {full_name}!",
+      "subtitle": "Nous sommes ravis de vous compter parmi nous.",
+      "action_btn": "Me connecter",
+      "default_message": "Tu as été invité à nous rejoindre. Connecte-toi avec ton adresse email pour commencer, sans mot de passe."
+    },
+    "email_change": {
+      "subject": "Confirme ta nouvelle adresse email",
+      "title": "Confirme ta nouvelle adresse",
+      "subtitle": "Ouvre ce lien depuis ton téléphone pour utiliser cette adresse sur Moviess. Il expire dans {minutes} minutes.",
+      "action_btn": "Confirmer mon email",
+      "default_message": "Si tu n'as pas demandé ce changement, ignore cet email : ton adresse actuelle reste inchangée."
+    }
+  },
+  "roles": {
+    "index": {
+      "title": "Rôles",
+      "description": "Créez des rôles et choisissez ce que chacun peut faire",
+      "add": "Ajouter un rôle",
+      "default": "Par défaut",
+      "columns": {
+        "name": "Nom",
+        "permissions": "Permissions",
+        "users": "Utilisateurs"
+      },
+      "permissions_count": "{count, plural, =0 {Aucune permission} one {# permission} other {# permissions}}"
+    },
+    "create": {
+      "title": "Créer un rôle",
+      "description": "Nommez le rôle et choisissez ses permissions."
+    },
+    "edit": {
+      "title": "Modifier le rôle",
+      "description": "Mettez à jour le nom et les permissions du rôle."
+    },
+    "form": {
+      "name": {
+        "label": "Nom",
+        "placeholder": "ex. Modérateur"
+      },
+      "is_default": {
+        "label": "Rôle par défaut",
+        "description": "Attribué aux nouvelles inscriptions et présélectionné à la création d'utilisateurs."
+      },
+      "permissions": {
+        "label": "Permissions",
+        "select_all": "Tout sélectionner"
+      }
+    },
+    "delete": {
+      "title": "Supprimer le rôle",
+      "description": "Supprimer le rôle « {name} » ? {count, plural, =0 {Aucun utilisateur ne l'a.} one {# utilisateur le perdra.} other {# utilisateurs le perdront.}}"
+    },
+    "toast": {
+      "saved": "Rôle enregistré",
+      "deleted": "Rôle supprimé"
+    }
+  },
+  "permission_groups": {
+    "users": "Utilisateurs",
+    "roles": "Rôles",
+    "rooms": "Salles",
+    "bookings": "Réservations",
+    "surveys": "Questionnaire",
+    "tax_rates": "TVA",
+    "invoices": "Factures",
+    "leases": "Locations longue durée",
+    "coupon": "Coupons",
+    "premises": "Recherche de locaux",
+    "push": "Notifications push"
+  },
+  "permissions": {
+    "users": {
+      "view_list": "Voir les utilisateurs",
+      "create": "Créer des utilisateurs",
+      "update": "Modifier les utilisateurs",
+      "delete": "Supprimer des utilisateurs",
+      "invite": "Inviter des utilisateurs",
+      "impersonate": "Se connecter en tant qu'utilisateur",
+      "manage_roles": "Attribuer des rôles"
+    },
+    "roles": {
+      "view_list": "Voir les rôles",
+      "create": "Créer des rôles",
+      "update": "Modifier les rôles",
+      "delete": "Supprimer des rôles"
+    },
+    "rooms": {
+      "view_list": "Voir les salles",
+      "create": "Créer des salles",
+      "update": "Modifier les salles",
+      "delete": "Supprimer des salles"
+    },
+    "bookings": {
+      "view_list": "Voir toutes les réservations"
+    },
+    "surveys": {
+      "view_results": "Voir les résultats du questionnaire",
+      "manage_questions": "Gérer les questions du questionnaire"
+    },
+    "tax_rates": {
+      "manage": "Gérer les taux de TVA"
+    },
+    "invoices": {
+      "view_all": "Voir toutes les factures"
+    },
+    "leases": {
+      "manage": "Gérer les devis et locations longue durée"
+    },
+    "coupon": {
+      "crud": "Créer, modifier et suivre les coupons"
+    },
+    "premises": {
+      "manage": "Gérer la recherche de locaux"
+    },
+    "push": {
+      "broadcast": "Envoyer une notification à tous"
+    }
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "greeting": "Salut {name} 👋",
+    "greeting_anonymous": "Bienvenue sur Moviess 👋",
+    "description": "Voici ton espace perso.",
+    "complete_profile": {
+      "title": "Complète ton profil",
+      "description": "Ajoute ton nom pour que les autres membres te reconnaissent.",
+      "action": "Ajouter mon nom"
+    },
+    "account": {
+      "title": "Ton compte",
+      "no_name": "Pas encore de nom",
+      "roles": "Rôles",
+      "member_since": "Membre depuis"
+    },
+    "shortcuts": {
+      "title": "Raccourcis",
+      "description": "Va directement à l'essentiel.",
+      "settings": {
+        "title": "Paramètres",
+        "description": "Modifier ton profil"
+      },
+      "users": {
+        "title": "Utilisateurs",
+        "description": "Gérer les membres et leurs rôles"
+      },
+      "roles": {
+        "title": "Rôles",
+        "description": "Définir qui peut faire quoi"
+      }
+    }
+  },
+  "account": {
+    "email_change": {
+      "invalid": "Ce lien de confirmation est invalide ou a expiré."
+    }
+  }
+}
